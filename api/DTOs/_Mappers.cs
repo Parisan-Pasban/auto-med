@@ -4,12 +4,13 @@ namespace api.DTOs;
 
 public static class Mappers
 {
-    public static LoggedInDto ConvertAppUserToLoggedInDto(AppUser appUser)
+    public static LoggedInDto ConvertAppUserToLoggedInDto(AppUser appUser, string token)
     {
         return new(
             FirstName: appUser.Information.FirstName,
             LastName: appUser.Information.LastName,
-            Gender: appUser.Information.Gender
+            Gender: appUser.Information.Gender,
+            Token: token
         );
     }
 
@@ -32,12 +33,13 @@ public static class Mappers
         );
     }
 
-    public static LoggedInDto ConvertAppDoctorToLoggedInDto(AppDoctor appDoctor)
+    public static LoggedInDto ConvertAppDoctorToLoggedInDto(AppDoctor appDoctor, string token)
     {
         return new(
             FirstName: appDoctor.Information.FirstName,
             LastName: appDoctor.Information.LastName,
-            Gender: appDoctor.Information.Gender
+            Gender: appDoctor.Information.Gender,
+            Token: token
         );
     }
 
@@ -140,7 +142,7 @@ public static class Mappers
     {
         return new(
             Price: pharmacyMedicine.Price,
-            Inventory:pharmacyMedicine.Inventory
+            Inventory: pharmacyMedicine.Inventory
         );
     }
 }

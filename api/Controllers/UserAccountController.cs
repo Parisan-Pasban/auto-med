@@ -2,6 +2,7 @@ using api.Controllers.Helper;
 using api.DTOs;
 using api.InterFaces;
 using api.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MongoDB.Driver;
 
@@ -39,7 +40,8 @@ public class UserAccountController(IUserAcountRepository userAccountRepository) 
 
         return loggedInDto;
     }
-
+    
+    [Authorize]
     [HttpDelete("delete-by-id/{userId}")]
     public async Task<ActionResult<DeleteResult>> DeleteUserById(string userId, CancellationToken cancellationToken)
     {

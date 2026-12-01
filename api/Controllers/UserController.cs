@@ -2,12 +2,14 @@ using api.Controllers.Helper;
 using api.DTOs;
 using api.InterFaces;
 using api.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace api.Controllers;
 
 public class UserController(IUserRepository userRepository) : BaseApiController
 {
+    [Authorize]
     [HttpPut("update-by-id/{userId}")]
     public async Task<ActionResult<MemberDto>> UpdateUserById(string userId, AppUser userInput, CancellationToken cancellationToken)
     {

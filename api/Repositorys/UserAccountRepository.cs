@@ -8,17 +8,19 @@ namespace api.Repositorys;
 
 public class UserAccountRepository : IUserAcountRepository
 {
-    #region Db and Token Settings
+    #region dependency injections
     private readonly IMongoCollection<AppUser> _collection;
+    private readonly ITokenService _tokenService;
 
     // constructor - dependency injections
-    public UserAccountRepository(IMongoClient client, IMongoDbSettings dbSettings)
+    public UserAccountRepository(IMongoClient client, IMongoDbSettings dbSettings, ITokenService tokenService)
     {
         var dbName = client.GetDatabase(dbSettings.DatabaseName);
         _collection = dbName.GetCollection<AppUser>("users");
+        _tokenService = tokenService;
     }
     #endregion
-    
+
     public async Task<LoggedInDto?> RegisterUserAsync(AppUser userInput, CancellationToken cancellationToken)
     {
         AppUser appUser = await _collection.Find(doc => doc.Information.NationalCode == userInput.Information.NationalCode).FirstOrDefaultAsync(cancellationToken);
@@ -30,25 +32,25 @@ public class UserAccountRepository : IUserAcountRepository
 
         await _collection.InsertOneAsync(userInput, null, cancellationToken);
 
-        LoggedInDto loggedInDto = Mappers.ConvertAppUserToLoggedInDto(userInput);
+        string token = _tokenService.CreateToken(userInput);
+
+        LoggedInDto loggedInDto = Mappers.ConvertAppUserToLoggedInDto(userInput, token);
 
         return loggedInDto;
     }
 
     public async Task<LoggedInDto?> LoginUserAsync(LoginDto userInput, CancellationToken cancellationToken)
     {
-        AppUser appUser = await _collection.Find(
-            doc => doc.Information.FirstName == userInput.FirstName &&
-                   doc.Information.LastName == userInput.LastName &&
-                   doc.Information.Password == userInput.Password
-        ).FirstOrDefaultAsync(cancellationToken);
+        AppUser appUser = await _collection.Find(doc => doc.Information.FirstName == userInput.FirstName && doc.Information.LastName == userInput.LastName && doc.Information.Password == userInput.Password).FirstOrDefaultAsync(cancellationToken);
 
         if (appUser is null)
         {
             return null;
         }
 
-        LoggedInDto loggedInDto = Mappers.ConvertAppUserToLoggedInDto(appUser);
+        string token = _tokenService.CreateToken(appUser);
+
+        LoggedInDto loggedInDto = Mappers.ConvertAppUserToLoggedInDto(appUser, token);
 
         return loggedInDto;
     }

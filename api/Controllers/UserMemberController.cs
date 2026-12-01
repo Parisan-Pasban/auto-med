@@ -2,12 +2,14 @@ using api.Controllers.Helper;
 using api.DTOs;
 using api.InterFaces;
 using api.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace api.Controllers;
 
 public class UserMemberController(IUserMemberRepository userMemberRepository) : BaseApiController
 {
+    [Authorize]
     [HttpGet("get-all")]
     public async Task<ActionResult<List<MemberDto>>> GetAllUser(CancellationToken cancellationToken)
     {
