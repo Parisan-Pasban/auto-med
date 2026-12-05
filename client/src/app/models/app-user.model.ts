@@ -4,6 +4,6 @@ import { Information } from "./information.model";
 export interface AppUser {
     information: Information;
     address: Address;
-    birthDate: string,
-    bloodGroup: string
+    birthDate: string;
+    bloodGroup: string;
 }

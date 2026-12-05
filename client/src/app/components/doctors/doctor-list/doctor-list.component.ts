@@ -5,7 +5,6 @@ import { Observable } from 'rxjs';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import { LoggedIn } from '../../../models/logged-in.model';
 
 @Component({
   selector: 'app-doctor-list',

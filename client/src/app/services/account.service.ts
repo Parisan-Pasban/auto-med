@@ -28,11 +28,10 @@ export class AccountService {
 
         return res;
       }
+      this.router.navigateByUrl('')
 
       return null;
     }));
-
-    this.router.navigateByUrl('')
 
     return result$;
   }
@@ -44,11 +43,10 @@ export class AccountService {
 
         return res;
       }
+      this.router.navigateByUrl('')
 
       return null;
     }));
-
-    this.router.navigateByUrl('')
 
     return result$;
   }

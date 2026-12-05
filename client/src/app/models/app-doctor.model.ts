@@ -3,10 +3,10 @@ import { Information } from "./information.model";
 
 export interface AppDoctor {
     information: Information;
-    medicalLicenseNumber: string,
-    specialty: string,
-    yearsOfExperience: number,
-    clinicName: string,
+    medicalLicenseNumber: string;
+    specialty: string;
+    yearsOfExperience: number;
+    clinicName: string;
     clinicAddress: Address;
-    clinicNumber: string
+    clinicNumber: string;
 }

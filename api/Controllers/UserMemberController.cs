@@ -7,9 +7,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace api.Controllers;
 
+    [Authorize]
 public class UserMemberController(IUserMemberRepository userMemberRepository) : BaseApiController
 {
-    [Authorize]
     [HttpGet("get-all")]
     public async Task<ActionResult<List<MemberDto>>> GetAllUser(CancellationToken cancellationToken)
     {

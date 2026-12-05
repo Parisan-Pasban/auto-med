@@ -10,14 +10,14 @@ namespace api.Controllers;
 public class DoctorAccountController(IDoctorAccountRepository doctorAccountRepository) : BaseApiController
 {
     [HttpPost("register")]
-    public async Task<ActionResult<LoggedInDto>> RegisterDoctor(AppDoctor userInput, CancellationToken cancellationToken)
+    public async Task<ActionResult<LoggedInDoctorDto>> RegisterDoctor(AppDoctor userInput, CancellationToken cancellationToken)
     {
         if (userInput.Information.Password != userInput.Information.ConfirmPassword)
         {
             return BadRequest("Your passwords do not match!");
         }
 
-        LoggedInDto? loggedInDto = await doctorAccountRepository.RegisterDoctorAsync(userInput, cancellationToken);
+        LoggedInDoctorDto? loggedInDto = await doctorAccountRepository.RegisterDoctorAsync(userInput, cancellationToken);
 
         if (loggedInDto is null)
         {
@@ -28,9 +28,9 @@ public class DoctorAccountController(IDoctorAccountRepository doctorAccountRepos
     }
 
     [HttpPost("login")]
-    public async Task<ActionResult<LoggedInDto>> LoginDoctor(LoginDto userInput, CancellationToken cancellationToken)
+    public async Task<ActionResult<LoggedInDoctorDto>> LoginDoctor(LoginDto userInput, CancellationToken cancellationToken)
     {
-        LoggedInDto? loggedInDto = await doctorAccountRepository.LoginDoctorAsync(userInput, cancellationToken);
+        LoggedInDoctorDto? loggedInDto = await doctorAccountRepository.LoginDoctorAsync(userInput, cancellationToken);
 
         if (loggedInDto is null)
         {

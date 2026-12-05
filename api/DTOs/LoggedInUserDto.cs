@@ -1,6 +1,6 @@
 namespace api.DTOs;
 
-public record LoggedInDto(
+public record LoggedInUserDto(
     string FirstName,
     string LastName,
     string Gender,

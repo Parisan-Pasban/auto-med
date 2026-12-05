@@ -2,12 +2,11 @@ import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, inject } from '@angular/core';
 import { ReactiveFormsModule, FormsModule, FormBuilder, FormControl, Validators } from '@angular/forms';
-// import { MatButtonModule } from '@angular/material/button';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
-import { LoggedIn } from '../../../models/logged-in.model';
+import { LoggedInUser } from '../../../models/logged-in-user.model';
 import { Login } from '../../../models/login.model';
 import { AccountService } from '../../../services/account.service';
 
@@ -30,7 +29,7 @@ export class LoginComponent {
   fb = inject(FormBuilder);
   accountService = inject(AccountService);
 
-  userRes: LoggedIn | undefined | null;
+  userRes: LoggedInUser | undefined | null;
 
   // #region loginFg
   loginFg = this.fb.group({
@@ -60,7 +59,7 @@ export class LoginComponent {
     }
 
     this.accountService.login(login).subscribe({
-      next: (res: LoggedIn | null) => {
+      next: (res: LoggedInUser | null) => {
         let userIn = JSON.stringify(res);
 
         console.log(res);

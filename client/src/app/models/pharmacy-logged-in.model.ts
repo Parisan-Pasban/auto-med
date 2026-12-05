@@ -1,4 +1,4 @@
 export interface PharmacyLoggedIn {
     name: string,
-    pharmacistName: string
+    pharmacistName: string;
 }

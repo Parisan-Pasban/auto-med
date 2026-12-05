@@ -21,7 +21,7 @@ public class UserAccountRepository : IUserAcountRepository
     }
     #endregion
 
-    public async Task<LoggedInDto?> RegisterUserAsync(AppUser userInput, CancellationToken cancellationToken)
+    public async Task<LoggedInUserDto?> RegisterUserAsync(AppUser userInput, CancellationToken cancellationToken)
     {
         AppUser appUser = await _collection.Find(doc => doc.Information.NationalCode == userInput.Information.NationalCode).FirstOrDefaultAsync(cancellationToken);
 
@@ -34,12 +34,12 @@ public class UserAccountRepository : IUserAcountRepository
 
         string token = _tokenService.CreateToken(userInput);
 
-        LoggedInDto loggedInDto = Mappers.ConvertAppUserToLoggedInDto(userInput, token);
+        LoggedInUserDto loggedInDto = Mappers.ConvertAppUserToLoggedInDto(userInput, token);
 
         return loggedInDto;
     }
 
-    public async Task<LoggedInDto?> LoginUserAsync(LoginDto userInput, CancellationToken cancellationToken)
+    public async Task<LoggedInUserDto?> LoginUserAsync(LoginDto userInput, CancellationToken cancellationToken)
     {
         AppUser appUser = await _collection.Find(doc => doc.Information.FirstName == userInput.FirstName && doc.Information.LastName == userInput.LastName && doc.Information.Password == userInput.Password).FirstOrDefaultAsync(cancellationToken);
 
@@ -50,7 +50,7 @@ public class UserAccountRepository : IUserAcountRepository
 
         string token = _tokenService.CreateToken(appUser);
 
-        LoggedInDto loggedInDto = Mappers.ConvertAppUserToLoggedInDto(appUser, token);
+        LoggedInUserDto loggedInDto = Mappers.ConvertAppUserToLoggedInDto(appUser, token);
 
         return loggedInDto;
     }

@@ -4,7 +4,7 @@ namespace api.DTOs;
 
 public static class Mappers
 {
-    public static LoggedInDto ConvertAppUserToLoggedInDto(AppUser appUser, string token)
+    public static LoggedInUserDto ConvertAppUserToLoggedInDto(AppUser appUser, string token)
     {
         return new(
             FirstName: appUser.Information.FirstName,
@@ -33,13 +33,11 @@ public static class Mappers
         );
     }
 
-    public static LoggedInDto ConvertAppDoctorToLoggedInDto(AppDoctor appDoctor, string token)
+    public static LoggedInDoctorDto ConvertAppDoctorToLoggedInDto(AppDoctor appDoctor)
     {
         return new(
             FirstName: appDoctor.Information.FirstName,
-            LastName: appDoctor.Information.LastName,
-            Gender: appDoctor.Information.Gender,
-            Token: token
+            LastName: appDoctor.Information.LastName
         );
     }
 

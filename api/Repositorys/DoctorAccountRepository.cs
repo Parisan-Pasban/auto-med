@@ -19,7 +19,7 @@ public class DoctorAccountRepository : IDoctorAccountRepository
     }
     #endregion
     
-    public async Task<LoggedInDto?> RegisterDoctorAsync(AppDoctor userInput, CancellationToken cancellationToken)
+    public async Task<LoggedInDoctorDto?> RegisterDoctorAsync(AppDoctor userInput, CancellationToken cancellationToken)
     {
         AppDoctor appDoctor = await _collection.Find(doc => doc.Information.NationalCode == userInput.Information.NationalCode).FirstOrDefaultAsync(cancellationToken);
 
@@ -30,12 +30,12 @@ public class DoctorAccountRepository : IDoctorAccountRepository
 
         await _collection.InsertOneAsync(userInput, null, cancellationToken);
 
-        LoggedInDto loggedInDto = Mappers.ConvertAppDoctorToLoggedInDto(userInput);
+        LoggedInDoctorDto loggedInDto = Mappers.ConvertAppDoctorToLoggedInDto(userInput);
 
         return loggedInDto;
     }
 
-    public async Task<LoggedInDto?> LoginDoctorAsync(
+    public async Task<LoggedInDoctorDto?> LoginDoctorAsync(
         LoginDto userInput,
         CancellationToken cancellationToken)
     {
@@ -50,7 +50,7 @@ public class DoctorAccountRepository : IDoctorAccountRepository
             return null;
         }
 
-        LoggedInDto loggedInDto = Mappers.ConvertAppDoctorToLoggedInDto(appDoctor);
+        LoggedInDoctorDto loggedInDto = Mappers.ConvertAppDoctorToLoggedInDto(appDoctor);
 
         return loggedInDto;
     }

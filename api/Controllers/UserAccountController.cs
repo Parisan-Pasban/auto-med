@@ -11,14 +11,14 @@ namespace api.Controllers;
 public class UserAccountController(IUserAcountRepository userAccountRepository) : BaseApiController
 {
     [HttpPost("register")]
-    public async Task<ActionResult<LoggedInDto>> RegisterUser(AppUser userInput, CancellationToken cancellationToken)
+    public async Task<ActionResult<LoggedInUserDto>> RegisterUser(AppUser userInput, CancellationToken cancellationToken)
     {
         if (userInput.Information.Password != userInput.Information.ConfirmPassword)
         {
             return BadRequest("Your passwords do not match!");
         }
 
-        LoggedInDto? loggedInDto = await userAccountRepository.RegisterUserAsync(userInput, cancellationToken);
+        LoggedInUserDto? loggedInDto = await userAccountRepository.RegisterUserAsync(userInput, cancellationToken);
 
         if (loggedInDto is null)
         {
@@ -29,9 +29,9 @@ public class UserAccountController(IUserAcountRepository userAccountRepository) 
     }
 
     [HttpPost("login")]
-    public async Task<ActionResult<LoggedInDto>> LoginUser(LoginDto userInput, CancellationToken cancellationToken)
+    public async Task<ActionResult<LoggedInUserDto>> LoginUser(LoginDto userInput, CancellationToken cancellationToken)
     {
-        LoggedInDto? loggedInDto = await userAccountRepository.LoginUserAsync(userInput, cancellationToken);
+        LoggedInUserDto? loggedInDto = await userAccountRepository.LoginUserAsync(userInput, cancellationToken);
 
         if (loggedInDto is null)
         {
@@ -40,7 +40,7 @@ public class UserAccountController(IUserAcountRepository userAccountRepository) 
 
         return loggedInDto;
     }
-    
+
     [Authorize]
     [HttpDelete("delete-by-id/{userId}")]
     public async Task<ActionResult<DeleteResult>> DeleteUserById(string userId, CancellationToken cancellationToken)
