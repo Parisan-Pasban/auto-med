@@ -36,7 +36,7 @@
 
         <mat-form-field appearance="outline">
             <mat-label>Confirm Password</mat-label>
-            <input type="text" [formControl]="ConfirmPasswordCtrl" matInput placeholder="Enter Your Confirm Password" />
+            <input type="password" [formControl]="ConfirmPasswordCtrl" matInput placeholder="Enter Your Confirm Password" />
         </mat-form-field>
 
         <button (click)="register()" mat-raised-button [disabled]="registerFg.invalid">Register</button>

@@ -46,7 +46,7 @@ public class PharmacyAccountController(IPharmacyAccountRepository pharmacyAccoun
     {
         List<Pharmacy>? pharmacies = await pharmacyAccountRepository.GetAllPharmacyAsync(cancellationToken);
 
-        if (pharmacies is null)
+        if (pharmacies is null) 
         {
             return NoContent();
         }

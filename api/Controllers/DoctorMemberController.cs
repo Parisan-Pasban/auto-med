@@ -6,7 +6,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace api.Controllers;
 
-public class DoctorMemberController(IDoctorMemberRepository doctorMemberRepository) : BaseApiController
+[ApiController]
+[Route("api/[controller]")]
+public class DoctorMemberController(IDoctorMemberRepository doctorMemberRepository) : ControllerBase
 {
     [HttpGet("get-all")]
     public async Task<ActionResult<List<DoctorInformationDto>>> GetAllDoctor(CancellationToken cancellationToken)
@@ -15,7 +17,7 @@ public class DoctorMemberController(IDoctorMemberRepository doctorMemberReposito
 
         if (appDoctors is null)
         {
-            return NotFound();
+            return NoContent();
         }
 
         List<DoctorInformationDto> doctorInformationDtos = [];

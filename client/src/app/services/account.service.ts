@@ -2,12 +2,12 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 import { AppUser } from '../models/app-user.model';
 import { map, Observable } from 'rxjs';
-import { LoggedIn } from '../models/logged-in.model';
 import { Login } from '../models/login.model';
 import { DoctorInformation } from '../models/doctor-information.model';
 import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 import { PharmacyLoggedIn } from '../models/pharmacy-logged-in.model';
+import { LoggedInUser } from '../models/logged-in-user.model';
 
 @Injectable({
   providedIn: 'root'
@@ -17,18 +17,18 @@ export class AccountService {
   router = inject(Router);
   platformId = inject(PLATFORM_ID);
 
-  loggedInUserSig = signal<LoggedIn | null>(null)
+  loggedInUserSig = signal<LoggedInUser | null>(null)
 
   private _BaseApiUrl: string = 'http://localhost:5000/api/useraccount/'
 
-  register(userInput: AppUser): Observable<LoggedIn | null> {
-    let result$: Observable<LoggedIn | null> = this._http.post<LoggedIn>(this._BaseApiUrl + 'register', userInput).pipe(map(res => {
+  register(userInput: AppUser): Observable<LoggedInUser | null> {
+    let result$: Observable<LoggedInUser | null> = this._http.post<LoggedInUser>(this._BaseApiUrl + 'register', userInput).pipe(map(res => {
       if (res) {
         this.setCurrentUser(res);
+        this.router.navigateByUrl('')
 
         return res;
       }
-      this.router.navigateByUrl('')
 
       return null;
     }));
@@ -36,8 +36,8 @@ export class AccountService {
     return result$;
   }
 
-  login(userInput: Login): Observable<LoggedIn | null> {
-    let result$: Observable<LoggedIn | null> = this._http.post<LoggedIn>(this._BaseApiUrl + 'login', userInput).pipe(map(res => {
+  login(userInput: Login): Observable<LoggedInUser | null> {
+    let result$: Observable<LoggedInUser | null> = this._http.post<LoggedInUser>(this._BaseApiUrl + 'login', userInput).pipe(map(res => {
       if (res) {
         this.setCurrentUser(res);
 
@@ -52,7 +52,7 @@ export class AccountService {
   }
 
   getAll(): Observable<DoctorInformation[]> {
-    let result$: Observable<DoctorInformation[]> = this._http.get<DoctorInformation[]>('http://localhost:5000/api/doctormember/get-all',);
+    let result$: Observable<DoctorInformation[]> = this._http.get<DoctorInformation[]>('http://localhost:5000/api/doctormember/get-all');
 
     return result$;
   }
@@ -66,7 +66,7 @@ getAllPharmacy(): Observable<PharmacyLoggedIn[]> {
   return result$;
 }
 
-  setCurrentUser(loggedInUser: LoggedIn): void {
+  setCurrentUser(loggedInUser: LoggedInUser): void {
     this.loggedInUserSig.set(loggedInUser);
 
     if (isPlatformBrowser(this.platformId)) {
